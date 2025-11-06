@@ -393,15 +393,11 @@ async function main() {
   setInterval(() => {
     uiManager.updateOutputBox(outputBox);
   }, 5000);
-
-} catch (err) {
-  console.error(`Fatal error: ${err.message}`);
-  console.error(err.stack);
-  process.exit(1);
 }
 
 // Start the application
 main().catch(err => {
-  console.error(`Unhandled error: ${err.message}`);
+  console.error(`Fatal error: ${err.message}`);
+  console.error(err.stack);
   process.exit(1);
 });
